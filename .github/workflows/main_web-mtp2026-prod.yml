@@ -27,11 +27,10 @@ jobs:
       - name: Install workspace dependencies
         run: npm ci
 
-         - name: Build therapist-web
+      - name: Build therapist-web
         env:
           NEXT_PUBLIC_API_URL: https://api-mtp2026-prod-cxenebcub3grfdhj.westus2-01.azurewebsites.net/v1
         run: npm run build --workspace=apps/therapist-web
-
 
       - name: Assemble standalone deployment output
         run: |
@@ -75,6 +74,11 @@ jobs:
       - name: 'Deploy to Azure Web App'
         uses: azure/webapps-deploy@v3
         id: deploy-to-webapp
+        with:
+          app-name: 'web-mtp2026-prod'
+          slot-name: 'Production'
+
+      
         with:
           app-name: 'web-mtp2026-prod'
           slot-name: 'Production'
