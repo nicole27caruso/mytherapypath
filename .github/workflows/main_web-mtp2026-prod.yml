@@ -78,7 +78,3 @@ jobs:
           app-name: 'web-mtp2026-prod'
           slot-name: 'Production'
 
-      
-        with:
-          app-name: 'web-mtp2026-prod'
-          slot-name: 'Production'
